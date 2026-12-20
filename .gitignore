@@ -1,0 +1,18 @@
+# Hasil build Maven
+target/
+
+# Hasil kompilasi manual
+out/
+
+# File hasil kompilasi Java
+*.class
+
+# File log
+*.log
+
+# Konfigurasi lokal yang bisa berisi password
+.env
+config/db.properties
+
+# Folder konfigurasi IDE lokal
+.idea/
