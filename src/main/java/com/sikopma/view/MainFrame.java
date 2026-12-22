@@ -1,10 +1,17 @@
-
 package com.sikopma.view;
 
-import com.sikopma.model.Petugas;
+import java.awt.BorderLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
 
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+
+import com.sikopma.model.Petugas;
 
 public class MainFrame extends JFrame {
 
@@ -18,11 +25,16 @@ public class MainFrame extends JFrame {
         setSize(700, 450);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
+        setLayout(new BorderLayout());
 
         initComponent();
     }
 
     private void initComponent() {
+
+        // ==================================
+        // PANEL HEADER
+        // ==================================
 
         JPanel header = new JPanel(new BorderLayout());
 
@@ -45,6 +57,11 @@ public class MainFrame extends JFrame {
         header.add(judul, BorderLayout.NORTH);
         header.add(namaPetugas, BorderLayout.SOUTH);
 
+
+        // ==================================
+        // PANEL MENU UTAMA
+        // ==================================
+
         JPanel menu = new JPanel(
             new GridLayout(3, 1, 10, 12)
         );
@@ -62,13 +79,30 @@ public class MainFrame extends JFrame {
         JButton btnPenjualan =
                 new JButton("Transaksi Penjualan");
 
-        // Fitur dikembangkan pada Hari 3 dan Hari 4.
-        btnProduk.setEnabled(false);
+
+        // ==================================
+        // STATUS FITUR
+        // ==================================
+
+        // Fitur pelanggan sudah dikembangkan pada Hari 2.
+        btnPelanggan.setEnabled(true);
+
+        // Fitur produk dikembangkan pada Hari 3.
+        btnProduk.setEnabled(true);
+
+        // Fitur transaksi dikembangkan pada Hari 4.
         btnPenjualan.setEnabled(false);
 
+
+        // Memasukkan tombol ke panel menu.
         menu.add(btnPelanggan);
         menu.add(btnProduk);
         menu.add(btnPenjualan);
+
+
+        // ==================================
+        // PANEL FOOTER
+        // ==================================
 
         JPanel footer = new JPanel();
 
@@ -76,14 +110,50 @@ public class MainFrame extends JFrame {
 
         footer.add(btnLogout);
 
+
+        // ==================================
+        // ACTION LISTENER
+        // ==================================
+
+        // Membuka halaman Data Pelanggan.
         btnPelanggan.addActionListener(e -> {
+
             new PelangganFrame(this).setVisible(true);
+
         });
 
-        btnLogout.addActionListener(e -> {
-            dispose();
-            new LoginFrame().setVisible(true);
+
+        // Membuka halaman Data Produk.
+        btnProduk.addActionListener(e -> {
+
+            new ProdukFrame(this).setVisible(true);
+
         });
+
+
+        // Logout dari aplikasi.
+        btnLogout.addActionListener(e -> {
+
+            int konfirmasi = JOptionPane.showConfirmDialog(
+                this,
+                "Apakah kamu yakin ingin logout?",
+                "Konfirmasi Logout",
+                JOptionPane.YES_NO_OPTION
+            );
+
+            if (konfirmasi == JOptionPane.YES_OPTION) {
+
+                dispose();
+
+                new LoginFrame().setVisible(true);
+            }
+
+        });
+
+
+        // ==================================
+        // MENAMPILKAN PANEL KE FRAME
+        // ==================================
 
         add(header, BorderLayout.NORTH);
         add(menu, BorderLayout.CENTER);
