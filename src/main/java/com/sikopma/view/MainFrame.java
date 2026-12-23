@@ -1,3 +1,4 @@
+
 package com.sikopma.view;
 
 import java.awt.BorderLayout;
@@ -62,8 +63,9 @@ public class MainFrame extends JFrame {
         // PANEL MENU UTAMA
         // ==================================
 
+        // Diubah menjadi 4 baris karena ada menu laporan.
         JPanel menu = new JPanel(
-            new GridLayout(3, 1, 10, 12)
+            new GridLayout(4, 1, 10, 12)
         );
 
         menu.setBorder(
@@ -79,25 +81,28 @@ public class MainFrame extends JFrame {
         JButton btnPenjualan =
                 new JButton("Transaksi Penjualan");
 
+        JButton btnLaporan =
+                new JButton("Laporan Penjualan");
+
 
         // ==================================
         // STATUS FITUR
         // ==================================
 
-        // Fitur pelanggan sudah dikembangkan pada Hari 2.
         btnPelanggan.setEnabled(true);
-
-        // Fitur produk dikembangkan pada Hari 3.
         btnProduk.setEnabled(true);
-
-        // Fitur transaksi dikembangkan pada Hari 4.
         btnPenjualan.setEnabled(true);
+        btnLaporan.setEnabled(true);
 
 
-        // Memasukkan tombol ke panel menu.
+        // ==================================
+        // MEMASUKKAN TOMBOL KE MENU
+        // ==================================
+
         menu.add(btnPelanggan);
         menu.add(btnProduk);
         menu.add(btnPenjualan);
+        menu.add(btnLaporan);
 
 
         // ==================================
@@ -117,25 +122,32 @@ public class MainFrame extends JFrame {
 
         // Membuka halaman Data Pelanggan.
         btnPelanggan.addActionListener(e -> {
-
             new PelangganFrame(this).setVisible(true);
-
         });
 
 
         // Membuka halaman Data Produk.
         btnProduk.addActionListener(e -> {
-
             new ProdukFrame(this).setVisible(true);
-
         });
+
 
         // Membuka halaman Transaksi Penjualan.
         btnPenjualan.addActionListener(e -> {
-        new PenjualanFrame(petugas).setVisible(true);
-});
+            new PenjualanFrame(petugas).setVisible(true);
+        });
 
-        // Logout dari aplikasi.
+
+        // Membuka halaman Laporan Penjualan.
+        btnLaporan.addActionListener(e -> {
+            new LaporanFrame().setVisible(true);
+        });
+
+
+        // ==================================
+        // LOGOUT
+        // ==================================
+
         btnLogout.addActionListener(e -> {
 
             int konfirmasi = JOptionPane.showConfirmDialog(
@@ -151,7 +163,6 @@ public class MainFrame extends JFrame {
 
                 new LoginFrame().setVisible(true);
             }
-
         });
 
 
