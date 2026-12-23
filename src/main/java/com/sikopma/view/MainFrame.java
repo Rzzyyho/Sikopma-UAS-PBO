@@ -91,7 +91,7 @@ public class MainFrame extends JFrame {
         btnProduk.setEnabled(true);
 
         // Fitur transaksi dikembangkan pada Hari 4.
-        btnPenjualan.setEnabled(false);
+        btnPenjualan.setEnabled(true);
 
 
         // Memasukkan tombol ke panel menu.
@@ -130,6 +130,10 @@ public class MainFrame extends JFrame {
 
         });
 
+        // Membuka halaman Transaksi Penjualan.
+        btnPenjualan.addActionListener(e -> {
+        new PenjualanFrame(petugas).setVisible(true);
+});
 
         // Logout dari aplikasi.
         btnLogout.addActionListener(e -> {
